@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Queda livre 3D</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app">
+      <section class="stage" id="stage" aria-label="Cena 3D da queda livre">
+        <p class="stage__hint">arraste para girar · pinça para aproximar</p>
+        <p class="stage__status" id="status" aria-live="polite">Pronto para soltar</p>
+      </section>
+
+      <aside class="panel">
+        <h1 class="panel__title">&gt;_ painel</h1>
+        <p class="panel__intro">
+          Sem ar, a bola fica mais rápida a cada instante. Veja o rastro crescer!
+        </p>
+
+        <div class="readout">
+          <div class="readout__row">
+            <span class="readout__label">tempo</span>
+            <span class="readout__value"><output id="time">0.00</output><span class="readout__unit">s</span></span>
+          </div>
+          <div class="readout__row">
+            <span class="readout__label">velocidade</span>
+            <span class="readout__value"><output id="velocity">0.00</output><span class="readout__unit">m/s</span></span>
+          </div>
+          <div class="readout__row">
+            <span class="readout__label">distância caída</span>
+            <span class="readout__value"><output id="distance">0.00</output><span class="readout__unit">m</span></span>
+          </div>
+          <div class="readout__row readout__row--highlight">
+            <span class="readout__label">altura</span>
+            <span class="readout__value"><output id="height">20.00</output><span class="readout__unit">m</span></span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="button button--primary" id="drop" type="button">Soltar</button>
+          <button class="button" id="pause" type="button" disabled>Pausar</button>
+          <button class="button" id="reset" type="button">Reiniciar</button>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle">
+            <input id="slow" type="checkbox" />
+            <span class="toggle__box" aria-hidden="true"></span>
+            <span class="toggle__text">Câmera lenta</span>
+            <span class="toggle__hint">0.25x</span>
+          </label>
+          <label class="toggle">
+            <input id="trail" type="checkbox" checked />
+            <span class="toggle__box" aria-hidden="true"></span>
+            <span class="toggle__text">Rastro</span>
+          </label>
+        </div>
+
+        <p class="panel__foot">g = 10 m/s² · sem resistência do ar</p>
+      </aside>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
